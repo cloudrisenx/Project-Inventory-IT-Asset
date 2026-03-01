@@ -10,10 +10,3 @@ class Config:
     DB_NAME = 'inventory_db'
     DB_USER = 'inventory_admin'
     DB_PASSWORD = 'REMOVED'
-
-
-    # admin user
-
-    
-
-    # guest user
