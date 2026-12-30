@@ -14,25 +14,6 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     }
 
-    // Aksi untuk tombol Guest (auto submit form dengan data guest)
-    if (guestBtn) {
-        guestBtn.addEventListener('click', function() {
-            // Mengisi input form secara otomatis
-            document.querySelector('#username').value = 'guest';
-            document.querySelector('#password').value = 'REMOVED';
-            
-            // Animasi loading pada tombol utama
-            loginBtn.innerHTML = "<i class='bx bx-loader-alt bx-spin'></i> Memproses...";
-            
-            // Nonaktifkan kedua tombol untuk menghindari double-click
-            loginBtn.setAttribute('disabled', 'true');
-            guestBtn.setAttribute('disabled', 'true');
-            
-            // Submit form
-            loginForm.submit();
-        });
-    }
-
     // Aksi submit biasa
     if (loginForm) {
         loginForm.addEventListener('submit', function() {

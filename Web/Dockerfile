@@ -1,22 +1,8 @@
-# Gunakan image Python yang ringan
-FROM python:3.10-slim
-
-# Set direktori kerja di dalam container
+FROM python:3.12-slim
 WORKDIR /app
-
-# Salin file requirements terlebih dahulu untuk caching
 COPY requirements.txt .
-
-# Install dependensi sistem yang mungkin dibutuhkan psycopg2 dan package Python
-RUN apt-get update && apt-get install -y libpq-dev gcc \
-    && pip install --no-cache-dir -r requirements.txt
-
-# Salin seluruh kode aplikasi ke dalam container
+RUN pip install --no-cache-dir -r requirements.txt
 COPY . .
-
-# Expose port yang digunakan Flask (biasanya 5000)
+USER nobody
 EXPOSE 5000
-
-# Jalankan aplikasi (sesuaikan nama file utama jika bukan app.py)
-CMD ["python", "app.py"] 
-# atau jika menggunakan gunicorn: CMD ["gunicorn", "-w", "4", "-b", "0.0.0.0:5000", "app:app"]
+CMD ["gunicorn", "--workers", "3", "--bind", "0.0.0.0:5000", "wsgi:app"]

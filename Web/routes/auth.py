@@ -59,6 +59,19 @@ def login():
 
     return render_template('login.html')
 
+@auth_bp.route('/login-guest', methods=['POST'])
+def login_guest():
+    with get_db() as conn:
+        if conn:
+            with conn.cursor() as cur:
+                cur.execute("SELECT id, username, nama_lengkap, role FROM users WHERE role = 'guest' ORDER BY id LIMIT 1")
+                guest = cur.fetchone()
+            if guest:
+                login_user(User(*guest))
+                return redirect(url_for('assets.index'))
+    flash('Login guest tidak tersedia.', 'error')
+    return redirect(url_for('auth.login'))
+
 @auth_bp.route('/logout')
 @login_required
 def logout():

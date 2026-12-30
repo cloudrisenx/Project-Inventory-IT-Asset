@@ -1,37 +1,35 @@
-version: '3.8'
-
 services:
   web:
-    build: 
-      context: ./Web
-    container_name: gp_inventory_web
+    build: ./Web
     ports:
       - "5000:5000"
     environment:
-      # Sesuaikan environment variable ini dengan konfigurasi koneksi DB di kode Flask
-      - DB_HOST=db
-      - DB_NAME=inventory_db
-      - DB_USER=postgres
-      - DB_PASSWORD=password_postgres_kamu
-      - DB_PORT=5432
+      SECRET_KEY: ${SECRET_KEY:?Copy .env.example to .env and set SECRET_KEY}
+      DB_HOST: db
+      DB_NAME: inventory_db
+      DB_USER: inventory_admin
+      DB_PASSWORD: ${DB_PASSWORD:?Copy .env.example to .env and set DB_PASSWORD}
     depends_on:
-      - db
-    restart: always
+      db:
+        condition: service_healthy
+    restart: unless-stopped
 
   db:
-    image: postgres:15-alpine
-    container_name: gp_inventory_db
+    image: postgres:16-alpine
     environment:
       POSTGRES_DB: inventory_db
-      POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: password_postgres_kamu
-    ports:
-      - "5432:5432"
+      POSTGRES_USER: inventory_admin
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Copy .env.example to .env and set DB_PASSWORD}
     volumes:
       - pgdata:/var/lib/postgresql/data
-      # Mapping file .sql untuk di-restore otomatis saat container pertama kali jalan
-      - ./backup_inventory_db.sql:/docker-entrypoint-initdb.d/init.sql
-    restart: always
+      # Runs only once, when the data volume is empty.
+      - ./db/schema.sql:/docker-entrypoint-initdb.d/schema.sql:ro
+    healthcheck:
+      # -h: the temporary server used during init listens on the socket only.
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U inventory_admin -d inventory_db"]
+      interval: 3s
+      retries: 20
+    restart: unless-stopped
 
 volumes:
   pgdata:

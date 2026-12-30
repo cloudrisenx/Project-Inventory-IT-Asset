@@ -1,198 +1,150 @@
-# 🏢 IT Asset Management - Griya Persada Hotel & Resort
+# IT Asset Inventory
 
-A comprehensive, lightweight internal web application to register, track, and audit the lifecycle of IT assets across the entire property of Griya Persada Hotel & Resort.
+A web app for registering, labelling and tracking IT equipment. It was built for Griya Persada Hotel & Resort. The interface is in Indonesian.
 
----
+[![CI](https://github.com/cloudrisenx/Project-Inventory-IT-Asset/actions/workflows/ci.yml/badge.svg)](https://github.com/cloudrisenx/Project-Inventory-IT-Asset/actions/workflows/ci.yml)
 
-## 🚀 Fitur Utama & Logika Bisnis
+![Asset table with product, category, barcode, depreciated value, quantity and status](docs/screenshots/table.png)
 
-### 1. Desain UI/UX Modern & Responsif
-*   **Apple-Style Layout**: Menggunakan antarmuka bersih, minimalis, dan modern dengan font sistem yang diadaptasi untuk desktop maupun perangkat mobile.
-*   **Symmetric Dark & Light Mode**: Tema gelap dan terang terintegrasi penuh, disimpan secara persisten di `localStorage` peramban client untuk kenyamanan visual.
+*The screenshot uses the made-up data in [`db/demo.sql`](db/demo.sql).*
 
-### 2. Generator Tag & Barcode Otomatis
-Sistem ini menggunakan penamaan barcode deterministik untuk standardisasi pelabelan inventaris dengan format:
-`MAINGROUP/SUBGROUP-INISIAL_MODEL/LOKASI/TANGGAL_BELI/KODE_HOTEL-001`
+## Features
 
-*   **MAINGROUP**: Kode Departemen (contoh: `IT` atau `ENG`)
-*   **SUBGROUP**: Kode Kategori barang (contoh: `LAP` untuk Laptop)
-*   **INISIAL_MODEL**: 5 huruf pertama dari kata pertama tipe model yang dikonversi ke huruf kapital (contoh: Lenovo Thinkpad T14 -> `T14` -> `T14` atau model kosong -> `GEN`)
-*   **LOKASI**: Kode Lokasi aset ditempatkan (contoh: `SRV` untuk Ruang Server)
-*   **TANGGAL_BELI**: Format tanggal pembelian `YYYY-MM`
-*   **KODE_HOTEL**: Kode hotel tetap (default: `GPB` - Griya Persada Bandungan)
-*   **Suffix Urutan**: Kode urutan kuantitas (`-001`, `-002`, dst.)
+- **Asset records:** model, serial number, department, location, supplier, purchase date, cost and warranty.
+- **Generated barcodes:** built from the department, category, model, location and purchase month. Adding several units creates one record per unit.
+- **QR labels:** print one label or a selection from the browser. Scanning a label opens that asset's page.
+- **Depreciation:** current value by the straight-line method, down to zero at the end of the asset's life.
+- **Code changes carry over:** changing the code of a department, category or location updates the barcodes that use it.
+- **Three roles:** admin, user and guest.
+- **Light and dark themes.**
 
-### 3. Kalkulasi Penyusutan Nilai Aset (Depresiasi)
-Aplikasi menghitung depresiasi aset secara langsung (Straight-line Depreciation) berdasarkan bulan berjalan secara real-time. Rumus perhitungan penyusutan:
-$$\text{Current Value} = \max\left(0, \text{Purchase Cost} - \left( \frac{\text{Purchase Cost}}{\text{Age Asset (Months)}} \times \text{Months Passed} \right)\right)$$
+## Quick start
 
-*   *Months Passed* dihitung dari selisih bulan berjalan dengan bulan pada `purchase_date`.
-*   Jika umur manfaat (*Age Asset*) terlewati, sistem secara otomatis mengunci nilai sisa di angka Rp0,00 tanpa menghasilkan nilai minus.
+You need [Docker](https://docs.docker.com/get-docker/) with Compose.
 
-### 4. Sistem QR Code & Labeling Dinamis
-*   **Generasi QR Instan**: Dibuat di sisi client menggunakan `QRCode.js` berdasarkan string barcode unik aset.
-*   **Cetak Massal (Bulk Printing)**: Memungkinkan operator mencetak beberapa label QR Code sekaligus berdasarkan baris tabel yang dipilih.
-*   **Unauthenticated Scanner View**: Kode QR merujuk ke rute `/scan/<barcode>` yang dapat diakses oleh publik tanpa login. Memudahkan staf lapangan memeriksa spesifikasi unit, nomor seri, status garansi, serta langsung menghubungi supplier via tombol chat WhatsApp otomatis yang memformat nomor telepon menjadi prefiks internasional (`62`).
-
-### 5. Sinkronisasi Data & Update Cascading Barcode
-*   **Pembaruan Kode Master**: Jika kode departemen, kategori, atau lokasi diubah dalam menu master data, aplikasi secara otomatis menelusuri database dan memperbarui (cascade rewrite) string barcode seluruh aset terkait agar tetap sinkron.
-*   **Regenerasi Barcode Database**: Menyediakan API internal (`/api/regenerate-barcode`) untuk memperbarui format barcode seluruh aset secara massal apabila terjadi migrasi data atau perubahan pola penomoran.
-*   **Bulk Quantity Insertion**: Saat menambahkan data dengan Qty > 1, backend secara otomatis membuat entri terpisah untuk masing-masing unit dengan suffix berurutan (`-001` hingga `-qty`).
-
----
-
-## 🛠️ Tech Stack & Dependencies
-
-*   **Backend**: Python 3.8+ (Flask Framework)
-*   **Database**: PostgreSQL 12+ (psycopg2 connection pooling)
-*   **Frontend**: Jinja2 Templates, Vanilla CSS (CSS Variables), Vanilla JavaScript, QRCode.js
-*   **Autentikasi**: Flask-Login, enkripsi password via `werkzeug.security`
-
----
-
-## 📁 Struktur Direktori
-
-```text
-├── Web/
-│   ├── database/          # Modul koneksi PostgreSQL & Connection Pool management
-│   │   ├── pool.py        # Pengatur pool koneksi PostgreSQL
-│   │   └── db.py          # Context manager untuk meminjam/melepas koneksi
-│   ├── middleware/        # Middleware WSGI (Reverse Proxy helper)
-│   │   └── reverse_proxy.py # Memastikan routing bekerja pada subpath /inventory
-│   ├── models/            # Struktur representasi data (User)
-│   │   └── user.py
-│   ├── routes/            # Rute URL dan logika bisnis aplikasi
-│   │   ├── auth.py        # Autentikasi Admin, User & Manajemen Pengguna
-│   │   ├── assets.py      # CRUD Aset, Perhitungan Depresiasi, dan QR Layout
-│   │   ├── settings.py    # Master Data (Departemen, Lokasi, Kategori, Supplier)
-│   │   ├── api.py         # Endpoint API pendukung (Autocomplete & Barcode Generator)
-│   │   └── scanner.py     # Modul pembaca/detail barcode publik
-│   ├── services/          # Kelas helper (Custom JSON encoder)
-│   │   └── helper_service.py
-│   ├── static/            # Berkas statis frontend (CSS, JS, Gambar, Diagram)
-│   │   ├── alur_program.xml # Diagram Alur Program (Draw.io compatible)
-│   │   ├── erd.xml        # Diagram ERD Database (Draw.io compatible)
-│   │   ├── *.css          # Berkas layout modular CSS
-│   │   └── *.js           # Interaktivitas JS frontend
-│   ├── templates/         # Berkas HTML template Jinja2
-│   ├── config.py          # Konfigurasi parameter lingkungan aplikasi Flask
-│   ├── requirements.txt   # Dependensi modul python
-│   ├── wsgi.py            # Entrypoint WSGI Server (Gunicorn)
-│   ├── app.py             # Inisialisasi awal server Flask
-│   ├── resetpw.py         # Script utility untuk meriset sandi admin/guest
-│   └── .env               # File konfigurasi lokal (Database & Secret Key)
-├── backup_inventory_db.sql # Backup skema & data awal database (format SQL)
-├── inventory_db.dump      # Backup database (format binary dump)
-├── README.md              # Dokumentasi ini
-├── MIND.md                # Memori semantik repository untuk AI Assistant
-└── run.sh                 # Script deployment otomatis di Linux (Nginx/Gunicorn)
+```bash
+git clone https://github.com/cloudrisenx/Project-Inventory-IT-Asset.git
+cd Project-Inventory-IT-Asset
+cp .env.example .env
 ```
 
----
+Open `.env` and replace both `CHANGE_ME` values. Then start the app and create the first admin:
 
-## 📊 Visualisasi & Dokumentasi Arsitektur
-
-#### 🔄 Alur Kerja Sistem (Workflow)
-![Alur Kerja](Inventory.drawio.png)
-
-#### 🗄️ Database Schema (ERD)
-![ERD Database](ERD_inventory.drawio.png)
-
-Kami menyediakan diagram interaktif yang dapat Anda impor langsung ke **[draw.io](https://app.diagrams.net)** untuk memudahkan analisis sistem:
-
-*   **ERD Database (`Web/static/erd.xml`)**: Diagram relasional database (`assets`, `departments`, `categories`, `locations`, `asset_status`, `suppliers`, `users`) dengan relasi lengkap.
-*   **Alur Program (`Web/static/alur_program.xml`)**: Flowchart visual yang mendokumentasikan alur data aplikasi dari autentikasi hingga pengelolaan aset dan pencetakan QR Code.
-
-> **Cara Membaca Diagram**: Buka draw.io -> Klik **File > Import From > Device...** -> Pilih salah satu file XML di atas.
-
----
-
-## ⚙️ Panduan Instalasi & Konfigurasi
-
-### 1. Persiapan Virtual Environment
-Jalankan perintah berikut di terminal:
 ```bash
-# Masuk ke folder proyek
-cd "Project-GP-Inventory-IT-Asset"
+docker compose up --build -d
+docker compose exec web python create_user.py admin
+```
 
-# Membuat Virtual Environment (venv)
+Open <http://localhost:5000/inventory/> and log in.
+
+To try it with sample data, load this into the empty database:
+
+```bash
+docker compose exec -T db psql -U inventory_admin -d inventory_db < db/demo.sql
+```
+
+In Windows PowerShell, use `Get-Content db/demo.sql | docker compose exec -T db psql -U inventory_admin -d inventory_db`.
+
+## Configuration
+
+Settings are read from environment variables or from `.env`.
+
+| Variable | Default | Meaning |
+| :-- | :-- | :-- |
+| `SECRET_KEY` | none, required | Signs login sessions |
+| `DB_PASSWORD` | none, required | PostgreSQL password |
+| `DB_HOST` | `127.0.0.1` | Database host. Compose sets it to `db`. |
+| `DB_PORT` | `5432` | Database port |
+| `DB_NAME` | `inventory_db` | Database name |
+| `DB_USER` | `inventory_admin` | Database user |
+| `DB_POOL_MINCONN` | `1` | Fewest open connections per worker |
+| `DB_POOL_MAXCONN` | `20` | Most open connections per worker |
+
+## Users and roles
+
+| Action | Admin | User | Guest |
+| :-- | :-: | :-: | :-: |
+| View the dashboard and asset table | Yes | Yes | Yes |
+| Add assets, edit locations and suppliers | Yes | Yes | No |
+| Edit or delete assets | Yes | No | No |
+| Manage departments, categories and statuses | Yes | No | No |
+| Manage users | Yes | No | No |
+
+`create_user.py` creates a user, or resets the password and role of an existing one:
+
+```bash
+docker compose exec web python create_user.py NAME user
+```
+
+The **Login sebagai Guest** button needs no password. It only works if an account with the `guest` role exists, so leave that role unused if visitors should not see your assets.
+
+## Run without Docker
+
+You need Python 3.12 and PostgreSQL. Create the database and its user, copy `.env.example` to `.env` and fill it in. Then:
+
+```bash
+psql -h 127.0.0.1 -U inventory_admin -d inventory_db -f db/schema.sql
 python -m venv venv
-
-# Mengaktifkan venv (Windows)
-venv\Scripts\activate
-
-# Mengaktifkan venv (macOS/Linux)
-source venv/bin/activate
-```
-
-### 2. Install Dependensi
-```bash
+source venv/bin/activate        # Windows: venv\Scripts\activate
 pip install -r Web/requirements.txt
+cd Web
+python create_user.py admin
+python app.py
 ```
 
-### 3. Setup Database PostgreSQL
-1. Buat database kosong baru di PostgreSQL Anda (contoh nama database: `inventory_db`).
-2. Daftarkan user admin PostgreSQL (contoh user: `inventory_admin` dengan password `REMOVED`).
-3. Impor data menggunakan berkas SQL backup yang disediakan:
+`python app.py` is the development server. In production, run Gunicorn behind a reverse proxy with HTTPS:
 
 ```bash
-psql -U inventory_admin -d inventory_db -f backup_inventory_db.sql
+gunicorn --workers 3 --bind 127.0.0.1:5000 wsgi:app
 ```
 
-### 4. Konfigurasi Environment File (`Web/.env`)
-Buat file baru bernama `.env` di dalam folder `Web/` (`Web/.env`) dan isi dengan kredensial database Anda:
-```env
-SECRET_KEY=REMOVED
-DB_HOST=127.0.0.1
-DB_PORT=5432
-DB_NAME=inventory_db
-DB_USER=inventory_admin
-DB_PASSWORD=REMOVED
-DB_POOL_MINCONN=1
-DB_POOL_MAXCONN=20
-```
+The app always serves its pages under `/inventory`.
 
-### 5. Akun Default & Reset Password
-Data contoh di dalam database menyediakan empat akun default:
-*   **Administrator**: `admin` (Role: `admin`)
-*   **Griya Persada**: `REMOVED` (Role: `admin`)
-*   **CloudRisenx**: `risenx` (Role: `user`)
-*   **Guest/Tamu**: `guest` (Role: `guest`)
+## Tests
 
-Jika Anda lupa sandi akun `admin` atau `guest`, Anda dapat meresetnya menjadi `REMOVED` dengan menjalankan perintah utility:
+With the containers running:
+
 ```bash
-python Web/resetpw.py
+docker compose exec web python -m unittest -v
 ```
 
-### 6. Menjalankan Aplikasi
+The tests cover login, password reset and the limits of the guest role. They add temporary users to the connected database and remove them afterwards.
 
-**Mode Pengembangan (Development):**
-```bash
-python Web/app.py
-```
-Aplikasi akan aktif secara lokal di `http://127.0.0.1:5000`.
+## Project layout
 
-**Mode Produksi (Linux dengan Gunicorn & Nginx Reverse Proxy):**
-Jika di-deploy ke server di bawah subpath proxy (misal: `domain.com/inventory`), pastikan proxy meneruskan header dengan benar. Jalankan aplikasi menggunakan gunicorn daemon:
-```bash
-chmod +x run.sh
-./run.sh
-```
+| Path | Contents |
+| :-- | :-- |
+| `Web/` | Flask app: routes, templates, static files |
+| `db/schema.sql` | Tables and the four asset statuses |
+| `db/demo.sql` | Optional made-up data |
+| `docs/` | Diagrams. The `.xml` files open in [draw.io](https://app.diagrams.net). |
 
----
+<details>
+<summary>Database diagram</summary>
 
-## 🔒 Hak Akses (User Roles Matrix)
+![Database tables and how they relate](docs/erd.png)
 
-| Fitur | Admin | User | Guest |
-| :--- | :---: | :---: | :---: |
-| Lihat Tabel & Detail Aset | ✅ | ✅ | ❌ |
-| Tambah / Edit Aset & Master Data | ✅ | ✅ | ❌ |
-| Cetak Label / QR Code | ✅ | ✅ | ❌ |
-| Hapus Aset / Master Data | ✅ | ❌ | ❌ |
-| Tambah / Kelola Pengguna | ✅ | ❌ | ❌ |
-| Scan QR Code (Public Route) | ✅ | ✅ | ✅ |
+</details>
 
----
+<details>
+<summary>Page flow</summary>
 
-## 📝 Lisensi
-Dokumen ini dibuat dan dikembangkan sepenuhnya oleh **IT Department - Griya Persada Hotel & Resort**. Hak cipta dilindungi undang-undang.
+![Flow from login to the dashboard, asset pages and settings](docs/workflow.png)
+
+</details>
+
+## Security notes
+
+- **Scan pages are public.** Anyone who knows or guesses a barcode can open its page without logging in, and the page shows the serial number, purchase cost and supplier. Keep the app on an internal network if that matters to you.
+- Forms have no CSRF tokens. Session cookies use `SameSite=Lax`, which blocks form posts from other sites in current browsers.
+- There is no limit on login attempts.
+
+Please report a security problem privately through [risenx.my.id](https://risenx.my.id), not in a public issue.
+
+## Contributing
+
+Issues and pull requests are welcome. Keep each pull request to one change, and run the tests first.
+
+## License
+
+No license has been chosen yet, so the usual copyright rules apply.

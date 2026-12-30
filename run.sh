@@ -23,8 +23,8 @@ echo "[3/4] Masuk ke folder: $APP_DIR"
 
 # 4. Jalankan Gunicorn di background (Daemon)
 # Ini menggantikan 'python3 app.py' agar aplikasi tetap hidup saat terminal ditutup
-echo "[4/4] Menjalankan app.py melalui Gunicorn..."
-$VENV_BIN/gunicorn --workers 3 --bind 127.0.0.1:5000 app:app --daemon
+echo "[4/4] Menjalankan wsgi.py melalui Gunicorn..."
+$VENV_BIN/gunicorn --workers 3 --bind 127.0.0.1:5000 wsgi:app --daemon
 
 echo "==============================================="
 echo " STATUS: SEMUA LAYANAN BERHASIL RESTART!      "

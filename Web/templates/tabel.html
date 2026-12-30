@@ -544,13 +544,13 @@
             // Update tampilan Grand Total dengan format Rupiah
             const display = document.getElementById('grand-total-display');
             if (display) {
-                display.textContent = 'Rp ' + total.toLocaleString('id-ID');
+                display.textContent = 'Rp ' + Math.round(total).toLocaleString('id-ID');
             }
             
             // Update Footer Grand Total juga agar sinkron saat difilter
             const footerDisplay = document.getElementById('footer-grand-total');
             if (footerDisplay) {
-                footerDisplay.textContent = 'Rp ' + total.toLocaleString('id-ID');
+                footerDisplay.textContent = 'Rp ' + Math.round(total).toLocaleString('id-ID');
             }
         }
 
