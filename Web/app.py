@@ -9,6 +9,16 @@ import atexit
 # Inisialisasi Ekstensi
 login_manager = LoginManager()
 
+# Status di luar daftar ini (Services, Perbaikan, ...) memakai warna peringatan.
+STATUS_CLASSES = {
+    'in use': 'bg-success', 'aktif': 'bg-success', 'baik': 'bg-success',
+    'broken': 'bg-danger', 'rusak': 'bg-danger',
+    'available': 'bg-neutral', '': 'bg-neutral',
+}
+
+def status_class(name):
+    return STATUS_CLASSES.get((name or '').strip().lower(), 'bg-warning')
+
 def create_app():
     # Setup Logging
     logging.basicConfig(level=logging.INFO)
@@ -16,6 +26,7 @@ def create_app():
     # Setup Flask App
     app = Flask(__name__)
     app.config.from_object(Config)
+    app.add_template_filter(status_class)
 
     # Inisialisasi Flask-Login
     login_manager.init_app(app)

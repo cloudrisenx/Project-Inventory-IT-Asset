@@ -177,7 +177,8 @@ A label contains the address you used to open the table. Before you print, open 
 | :-- | :-: | :-: | :-: |
 | View the dashboard and asset table | Yes | Yes | Yes |
 | Add or edit locations and suppliers | Yes | Yes | No |
-| Add, edit or delete assets | Yes | No | No |
+| Add assets | Yes | Yes | No |
+| Edit or delete assets | Yes | No | No |
 | Delete locations and suppliers | Yes | No | No |
 | Manage departments, categories and statuses | Yes | No | No |
 | Manage users | Yes | No | No |
@@ -290,7 +291,6 @@ flowchart TD
 
 ### Known limits
 
-- The add form opens for the user role, but saving a new asset is limited to admins. A user is sent back to the dashboard and nothing is saved.
 - The fonts and the QR code library are loaded from Google Fonts and cdnjs. Without internet access in the browser, no QR codes are drawn.
 
 ### Security notes

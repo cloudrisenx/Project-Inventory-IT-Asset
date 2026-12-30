@@ -241,9 +241,12 @@ def tambah_data():
 @assets_bp.route('/simpan-data', methods=['POST'])
 @assets_bp.route('/update-data', methods=['POST'])
 @login_required
-@admin_required
+@admin_or_user_required
 def process_data():
     is_update = request.path == '/update-data'
+    if is_update and current_user.role != 'admin':
+        flash('Akses ditolak! Hanya Administrator yang bisa mengubah data asset.', 'error')
+        return redirect(url_for('assets.index'))
     asset_id = request.form.get('asset_id')
     
     get_val = lambda key: request.form.get(key) or None
@@ -333,7 +336,7 @@ def process_data():
                 print(f"ERROR DATABASE OP: {e}")
                 conn.rollback()
                 flash(f'Terjadi kesalahan saat menyimpan data: {str(e)}', 'error')
-    return redirect(url_for('assets.edit_tabel'))
+    return redirect(url_for('assets.edit_tabel' if current_user.role == 'admin' else 'assets.tambah_data'))
 
 @assets_bp.route('/hapus-data/<int:asset_id>', methods=['POST'])
 @login_required

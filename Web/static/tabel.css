@@ -190,9 +190,9 @@ body {
 
 .status-badge { padding: 4px 10px; border-radius: 6px; font-size: 11px; font-weight: 600; text-transform: uppercase; display: inline-block; }
 .bg-neutral { background: #F3F4F6; color: #374151; }
-.bg-success, [data-status="Aktif"], [data-status="Baik"] { background-color: var(--status-success-bg) !important; color: var(--status-success-text) !important; }
-.bg-danger, [data-status="Rusak"] { background-color: var(--status-danger-bg) !important; color: var(--status-danger-text) !important; }
-.bg-warning, [data-status="Perbaikan"], [data-status="Hilang"] { background-color: var(--status-warning-bg) !important; color: var(--status-warning-text) !important; }
+.bg-success { background-color: var(--status-success-bg) !important; color: var(--status-success-text) !important; }
+.bg-danger { background-color: var(--status-danger-bg) !important; color: var(--status-danger-text) !important; }
+.bg-warning { background-color: var(--status-warning-bg) !important; color: var(--status-warning-text) !important; }
 
 [data-theme="dark"] .bg-neutral { background: #374151; color: #E5E7EB; }
 

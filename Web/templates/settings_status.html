@@ -41,7 +41,7 @@
                         <td style="text-align: center; font-weight: bold;">{{ loop.index }}</td>
                         <td>
                             <!-- Badge sederhana untuk status -->
-                            <span class="status-badge {% if item.status_name == 'Baik' or item.status_name == 'Aktif' %}bg-success{% elif item.status_name == 'Rusak' %}bg-danger{% else %}bg-warning{% endif %}">
+                            <span class="status-badge {{ item.status_name | status_class }}">
                                 {{ item.status_name }}
                             </span>
                         </td>

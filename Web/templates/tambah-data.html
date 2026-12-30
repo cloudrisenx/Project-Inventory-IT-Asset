@@ -71,8 +71,13 @@
     {% set page_desc = 'Lengkapi formulir di bawah untuk mendaftarkan asset baru.' %}
     {% include 'header_layout.html' %}
 
+        {% for category, message in get_flashed_messages(with_categories=true) %}
+            {% set tone = 'success' if category == 'success' else 'danger' %}
+            <div role="alert" style="padding: 12px 16px; margin-bottom: 20px; border-radius: 8px; font-size: 14px; font-weight: 600; background: var(--status-{{ tone }}-bg); color: var(--status-{{ tone }}-text);">{{ message }}</div>
+        {% endfor %}
+
         <div class="form-card">
-            <form id="assetForm" action="{{ url_for('assets.process_data') }}" method="POST" class="form-body">
+            <form id="assetForm" action="{{ request.script_root }}/simpan-data" method="POST" class="form-body">
                 
                 <!-- SECTION 1: IDENTITAS PRODUK -->
                 <div class="form-section">

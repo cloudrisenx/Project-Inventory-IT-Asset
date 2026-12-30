@@ -84,13 +84,13 @@ body { background-color: var(--bg-page); color: var(--text-main); }
 .status-badge { padding: 6px 10px; border-radius: 6px; font-size: 12px; font-weight: 600; border: 1px solid var(--border); background: var(--surface-alt); }
 
 /* Theme Status Logic */
-.bg-success, [data-status="Aktif"], [data-status="Baik"] { 
+.bg-success { 
     background-color: var(--status-success-bg) !important; color: var(--status-success-text) !important; border: none; 
 }
-.bg-danger, [data-status="Rusak"] { 
+.bg-danger { 
     background-color: var(--status-danger-bg) !important; color: var(--status-danger-text) !important; border: none; 
 }
-.bg-warning, [data-status="Perbaikan"], [data-status="Hilang"], [data-status="Dipinjam"] { 
+.bg-warning { 
     background-color: var(--status-warning-bg) !important; color: var(--status-warning-text) !important; border: none; 
 }
 

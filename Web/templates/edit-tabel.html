@@ -103,7 +103,7 @@
                             </td>
                             <td>{{ item.lokasi_full or '-' }}</td>
                             <td class="text-center">
-                                <span class="status-badge" data-status="{{ item.status_name }}">
+                                <span class="status-badge {{ item.status_name | status_class }}">
                                     {{ item.status_name or 'N/A' }}
                                 </span>
                             </td>

@@ -130,10 +130,7 @@
                                     <span class="status-badge bg-neutral" style="font-size: 12px; padding: 6px 12px;">{{ group_qty }} Unit</span>
                                 </td>
                                 <td class="text-center">
-                                    <span class="status-badge 
-                                        {% if first_item.status_name == 'Aktif' or first_item.status_name == 'Baik' %} bg-success 
-                                        {% elif first_item.status_name == 'Rusak' %} bg-danger 
-                                        {% else %} bg-warning {% endif %}">
+                                    <span class="status-badge {{ first_item.status_name | status_class }}">
                                         {{ first_item.status_name if first_item.status_name else '-' }}
                                     </span>
                                 </td>
@@ -185,10 +182,7 @@
                                     </td>
                                     <td class="text-center"><span style="font-size: 11px; color: var(--text-muted);">1</span></td>
                                     <td class="text-center">
-                                        <span class="status-badge 
-                                            {% if item.status_name == 'Aktif' or item.status_name == 'Baik' %} bg-success 
-                                            {% elif item.status_name == 'Rusak' %} bg-danger 
-                                            {% else %} bg-warning {% endif %}" style="transform: scale(0.85);">
+                                        <span class="status-badge {{ item.status_name | status_class }}" style="transform: scale(0.85);">
                                             {{ item.status_name if item.status_name else '-' }}
                                         </span>
                                     </td>
