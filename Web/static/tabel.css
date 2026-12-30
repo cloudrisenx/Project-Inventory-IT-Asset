@@ -67,7 +67,7 @@
     --shadow-card: 0 4px 6px -1px rgba(0,0,0,0.4);
     --modal-overlay: rgba(0,0,0,0.75);
     
-    --table-header-bg: var(--brand-green);
+    --table-header-bg: #064E3B;
     --table-header-text: #FFFFFF;
 
     /* Status Colors (Dark) */
