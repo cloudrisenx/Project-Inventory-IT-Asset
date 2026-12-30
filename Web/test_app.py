@@ -5,6 +5,7 @@ from uuid import uuid4
 from app import create_app
 from create_user import save_user
 from database.db import get_db
+from routes.api import barcode_tail
 
 
 class AuthTest(unittest.TestCase):
@@ -38,6 +39,13 @@ class AuthTest(unittest.TestCase):
         self.assertEqual(self.client.get('/inventory/').status_code, 200)
         self.assertEqual(self.client.get('/inventory/tambah-user').status_code, 302)
         self.assertEqual(self.client.get('/inventory/tambah-data').status_code, 302)
+
+
+class BarcodeTest(unittest.TestCase):
+    def test_regenerating_keeps_the_organization_code_and_unit_number(self):
+        self.assertEqual(barcode_tail('IT/LAP-T14/STG/2026-01/ACME-007'), 'ACME-007')
+        for unusable in (None, '', 'ACME-007', 'IT/LAP-T14/STG/2026-01/ACME'):
+            self.assertEqual(barcode_tail(unusable), 'ORG-001')
 
 
 if __name__ == '__main__':

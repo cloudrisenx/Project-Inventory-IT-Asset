@@ -1,10 +1,16 @@
 from flask import Blueprint, jsonify, request
 from flask_login import login_required
 from datetime import datetime
+import re
 from database.db import get_db
 from routes.auth import admin_or_user_required
 
 api_bp = Blueprint('api', __name__, url_prefix='/api')
+
+def barcode_tail(barcode):
+    """Organization code and unit number of an existing barcode, so regenerating keeps both."""
+    tail = re.search(r'/([^/]+-\d+)$', barcode or '')
+    return tail.group(1) if tail else 'ORG-001'
 
 @api_bp.route('/db-check')
 def db_check():
@@ -52,13 +58,8 @@ def regenerate_barcode():
                             date_str = p_date.strftime('%Y-%m') if p_date else datetime.now().strftime('%Y-%m')
                             mod_str = model.split(' ')[0].upper()[:5] if model else 'GEN'
                             
-                            suffix = "-001"
-                            if old_barcode and "/" in old_barcode and "-" in old_barcode.split("/")[-1]:
-                                last_part = old_barcode.split("/")[-1]
-                                if len(last_part.split("-")) > 1 and last_part.split("-")[-1].isdigit():
-                                    suffix = f"-{last_part.split('-')[-1]}"
 
-                            new_barcode = f"{d_code}/{c_code}-{mod_str}/{l_code}/{date_str}/GPB{suffix}"
+                            new_barcode = f"{d_code}/{c_code}-{mod_str}/{l_code}/{date_str}/{barcode_tail(old_barcode)}"
                             cur.execute("UPDATE assets SET barcode = %s WHERE asset_id = %s", (new_barcode, aid))
                             count += 1
                         
@@ -90,13 +91,8 @@ def regenerate_barcode():
                             date_str = p_date.strftime('%Y-%m') if p_date else datetime.now().strftime('%Y-%m')
                             mod_str = model.split(' ')[0].upper()[:5] if model else 'GEN'
                             
-                            suffix = "-001"
-                            if old_barcode and "/" in old_barcode and "-" in old_barcode.split("/")[-1]:
-                                last_part = old_barcode.split("/")[-1]
-                                if len(last_part.split("-")) > 1 and last_part.split("-")[-1].isdigit():
-                                    suffix = f"-{last_part.split('-')[-1]}"
 
-                            new_barcode = f"{d_code}/{c_code}-{mod_str}/{l_code}/{date_str}/GPB{suffix}"
+                            new_barcode = f"{d_code}/{c_code}-{mod_str}/{l_code}/{date_str}/{barcode_tail(old_barcode)}"
                             
                             cur.execute("UPDATE assets SET barcode = %s WHERE asset_id = %s", (new_barcode, asset_id))
                             conn.commit()

@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tambah Asset IT - Griya Persada</title>
+    <title>Tambah Asset IT - Asset Inventory</title>
     
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -109,7 +109,7 @@
                                 <span class="input-icon">#</span>
                                 <input type="text" name="barcode" id="barcodeInput" class="form-control font-code" placeholder="Isi manual atau centang Auto TagID" required>
                             </div>
-                            <small class="form-hint" id="barcodeHint">Format Auto: DEP/CAT-MOD/LOC/YYYY-MM/HOTEL</small>
+                            <small class="form-hint" id="barcodeHint">Format Auto: DEP/CAT-MOD/LOC/YYYY-MM/ORG</small>
                         </div>
 
                         <div class="form-group full-width">
@@ -240,9 +240,9 @@
             <span class="modal-close" onclick="closeBarcodeSettings()" style="align-self: flex-end; cursor: pointer; font-size: 24px;">&times;</span>
             <h3>Pengaturan Format Auto TagID</h3>
             <div class="form-group">
-                <label class="form-label">Kode Properti / Hotel Akhiran</label>
-                <input type="text" id="hotelCodeInput" class="form-control" value="GPB" placeholder="Masukkan Kode (Misal: GPB)">
-                <small class="form-hint" style="margin-top: 8px; display: block;">Kode ini akan diletakkan di bagian paling akhir TagID. (Default: GPB)</small>
+                <label class="form-label">Kode Organisasi (Akhiran)</label>
+                <input type="text" id="orgCodeInput" class="form-control" value="ORG" placeholder="Masukkan Kode (Misal: ORG)">
+                <small class="form-hint" style="margin-top: 8px; display: block;">Kode ini akan diletakkan di bagian paling akhir TagID. (Default: ORG)</small>
             </div>
             <button type="button" class="btn btn-submit" style="width: 100%; justify-content: center; margin-top: 10px;" onclick="closeBarcodeSettings()">Selesai</button>
         </div>

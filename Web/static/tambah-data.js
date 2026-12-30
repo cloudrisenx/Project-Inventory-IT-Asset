@@ -88,12 +88,12 @@ document.addEventListener('DOMContentLoaded', function() {
             dateStr = `${year}-${month}`;
         }
 
-        // Ambil Kode Hotel
-        const hotelCodeInput = document.getElementById('hotelCodeInput');
-        const hotelCode = (hotelCodeInput && hotelCodeInput.value) ? hotelCodeInput.value : 'GPB';
+        // Ambil Kode Organisasi
+        const orgCodeInput = document.getElementById('orgCodeInput');
+        const orgCode = (orgCodeInput && orgCodeInput.value) ? orgCodeInput.value : 'ORG';
 
-        // Gabungkan menjadi: DEP/CAT-MOD/LOC/YYYY-MM/HOTEL-001
-        const finalBarcode = `${mainCode}/${subCode}-${modelValue}/${locCode}/${dateStr}/${hotelCode}-001`.toUpperCase();
+        // Gabungkan menjadi: DEP/CAT-MOD/LOC/YYYY-MM/ORG-001
+        const finalBarcode = `${mainCode}/${subCode}-${modelValue}/${locCode}/${dateStr}/${orgCode}-001`.toUpperCase();
 
         if (barcodeInput) {
             barcodeInput.value = finalBarcode;
@@ -129,9 +129,9 @@ document.addEventListener('DOMContentLoaded', function() {
     if(locSelect) locSelect.addEventListener('change', generateCustomCode);
     if(dateInput) dateInput.addEventListener('change', generateCustomCode);
     
-    // Tambahan Event Listener untuk input Kode Hotel
-    const hotelCodeInput = document.getElementById('hotelCodeInput');
-    if(hotelCodeInput) hotelCodeInput.addEventListener('input', generateCustomCode);
+    // Tambahan Event Listener untuk input Kode Organisasi
+    const orgCodeInput = document.getElementById('orgCodeInput');
+    if(orgCodeInput) orgCodeInput.addEventListener('input', generateCustomCode);
 
     // VALIDASI ANGKA (HARGA & PERKIRAAN USIA)
     

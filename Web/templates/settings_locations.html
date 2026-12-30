@@ -23,7 +23,7 @@
 </head>
 <body class="with-dashboard">
     {% set page_subtitle = 'Pengaturan' %}
-    {% set back_link = '/settings' %}
+    {% set back_link = url_for('settings.settings_index') %}
     {% set back_text = 'Pengaturan' %}
     {% set page_title = 'Database Lokasi' %}
     {% set page_desc = 'Kelola daftar gedung dan ruangan penempatan asset' %}
@@ -54,7 +54,7 @@
                             <div class="action-buttons" style="justify-content: center;">
                                 <button class="btn-sm btn-edit" onclick="editLocation('{{ item.location_id }}', '{{ item.name }}', '{{ item.code }}')">Edit</button>
                                 {% if user.role == 'admin' %}
-                                <form action="/settings/locations/delete/{{ item.location_id }}" method="POST" onsubmit="return confirm('Hapus lokasi ini? Data aset di lokasi ini bisa terpengaruh.');" style="margin:0;">
+                                <form action="{{ request.script_root }}/settings/locations/delete/{{ item.location_id }}" method="POST" onsubmit="return confirm('Hapus lokasi ini? Data aset di lokasi ini bisa terpengaruh.');" style="margin:0;">
                                     <button type="submit" class="btn-sm btn-delete">Hapus</button>
                                 </form>
                                 {% endif %}
@@ -74,7 +74,7 @@
         <div class="modal-content">
             <span class="close-modal" onclick="closeModal('formModal')">&times;</span>
             <h3 id="modalTitle" style="font-family: 'Plus Jakarta Sans', sans-serif;">Tambah Lokasi</h3>
-            <form id="formItem" action="/settings/locations/save" method="POST">
+            <form id="formItem" action="{{ request.script_root }}/settings/locations/save" method="POST">
                 <input type="hidden" id="location_id" name="location_id">
                 
                 <div class="form-group">

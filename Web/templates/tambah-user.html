@@ -36,7 +36,7 @@
             font-size: 0.95rem;
             text-align: center;
         }
-        .alert-success { background: rgba(52, 211, 153, 0.15); color: var(--gp-green); border: 1px solid rgba(52, 211, 153, 0.3); }
+        .alert-success { background: rgba(52, 211, 153, 0.15); color: var(--brand-green); border: 1px solid rgba(52, 211, 153, 0.3); }
         .alert-error { background: rgba(239, 68, 68, 0.15); color: #EF4444; border: 1px solid rgba(239, 68, 68, 0.3); }
 
         /* Style untuk Tabel User */
@@ -64,7 +64,7 @@
         [data-theme="dark"] .role-guest { background: rgba(156, 163, 175, 0.2); color: #D1D5DB; }
 
         .action-btn { border: none; background: none; cursor: pointer; padding: 6px; border-radius: 6px; transition: 0.2s; }
-        .btn-edit { color: var(--gp-blue); }
+        .btn-edit { color: var(--brand-blue); }
         .btn-edit:hover { background: rgba(59, 130, 246, 0.1); }
         .btn-delete { color: #EF4444; }
         .btn-delete:hover { background: rgba(239, 68, 68, 0.1); }
@@ -182,7 +182,7 @@
                                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
                                 </button>
                                 {% if u.id != current_user.id %}
-                                <form action="/hapus-user/{{ u.id }}" method="POST" onsubmit="return confirm('Hapus pengguna {{ u.username }}?');" style="display: inline;">
+                                <form action="{{ request.script_root }}/hapus-user/{{ u.id }}" method="POST" onsubmit="return confirm('Hapus pengguna {{ u.username }}?');" style="display: inline;">
                                     <button type="submit" class="action-btn btn-delete" title="Hapus User">
                                         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
                                     </button>
@@ -203,7 +203,7 @@
         <div class="modal-content">
             <span class="close-modal" onclick="closeModal()">&times;</span>
             <h3 style="margin-top: 0; margin-bottom: 20px; font-family: 'Plus Jakarta Sans';">Edit Pengguna</h3>
-            <form action="/edit-user" method="POST">
+            <form action="{{ request.script_root }}/edit-user" method="POST">
                 <input type="hidden" name="user_id" id="edit_user_id">
                 
                 <div class="form-group">

@@ -15,7 +15,7 @@
 </head>
 <body class="with-dashboard">
     {% set page_subtitle = 'Pengaturan' %}
-    {% set back_link = '/settings' %}
+    {% set back_link = url_for('settings.settings_index') %}
     {% set back_text = 'Pengaturan' %}
     {% set page_title = 'Status Asset' %}
     {% set page_desc = 'Kelola opsi kondisi asset (Baik, Rusak, dsb)' %}
@@ -48,7 +48,7 @@
                         <td>
                             <div class="action-buttons">
                                 <button class="btn-sm btn-edit" onclick="editStatus('{{ item.status_id }}', '{{ item.status_name }}')">Edit</button>
-                                <form action="/settings/status/delete/{{ item.status_id }}" method="POST" onsubmit="return confirm('Hapus status ini?');">
+                                <form action="{{ request.script_root }}/settings/status/delete/{{ item.status_id }}" method="POST" onsubmit="return confirm('Hapus status ini?');">
                                     <button type="submit" class="btn-sm btn-delete">Hapus</button>
                                 </form>
                             </div>
@@ -67,7 +67,7 @@
         <div class="modal-content">
             <span class="close-modal" onclick="closeModal('formModal')">&times;</span>
             <h3 id="modalTitle">Tambah Status</h3>
-            <form id="formItem" action="/settings/status/save" method="POST">
+            <form id="formItem" action="{{ request.script_root }}/settings/status/save" method="POST">
                 <input type="hidden" id="status_id" name="status_id">
                 
                 <div class="form-group">

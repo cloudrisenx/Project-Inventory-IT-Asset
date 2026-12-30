@@ -17,7 +17,7 @@ document.addEventListener('DOMContentLoaded', function() {
     const dateInput = document.getElementById('edit_purchase_date');
     const barcodeInput = document.getElementById('edit_barcode');
     const autoBarcodeToggle = document.getElementById('autoBarcodeToggle');
-    const hotelCodeInput = document.getElementById('hotelCodeInput');
+    const orgCodeInput = document.getElementById('orgCodeInput');
     const modelInput = document.getElementById('edit_model'); // Tambahan untuk Model
     
     const allCatOptions = Array.from(catSelect.options);
@@ -87,11 +87,11 @@ document.addEventListener('DOMContentLoaded', function() {
             dateStr = `${year}-${month}`;
         }
 
-        // 5. Kode Hotel
-        const hotelCode = (hotelCodeInput && hotelCodeInput.value) ? hotelCodeInput.value : 'GPB';
+        // 5. Kode Organisasi
+        const orgCode = (orgCodeInput && orgCodeInput.value) ? orgCodeInput.value : 'ORG';
         
-        // Format Akhir: DEP/CAT-MOD/LOC/YYYY-MM/HOTEL-001
-        const finalBarcode = `${deptCode}/${catCode}-${modelValue}/${locCode}/${dateStr}/${hotelCode}-001`.toUpperCase();
+        // Format Akhir: DEP/CAT-MOD/LOC/YYYY-MM/ORG-001
+        const finalBarcode = `${deptCode}/${catCode}-${modelValue}/${locCode}/${dateStr}/${orgCode}-001`.toUpperCase();
         
         if (barcodeInput) {
             barcodeInput.value = finalBarcode;
@@ -114,7 +114,7 @@ document.addEventListener('DOMContentLoaded', function() {
     catSelect.addEventListener('change', generateAutoBarcode);
     locSelect.addEventListener('change', generateAutoBarcode);
     dateInput.addEventListener('change', generateAutoBarcode);
-    if(hotelCodeInput) hotelCodeInput.addEventListener('input', generateAutoBarcode);
+    if(orgCodeInput) orgCodeInput.addEventListener('input', generateAutoBarcode);
     if(modelInput) modelInput.addEventListener('input', generateAutoBarcode); // Trigger saat model diketik
 
     // FUNGSI UNTUK MEMBUKA MODAL

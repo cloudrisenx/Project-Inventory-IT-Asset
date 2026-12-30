@@ -8,7 +8,7 @@
 </head>
 <body class="with-dashboard">
     {% set page_subtitle = 'Pengaturan' %}
-    {% set back_link = '/settings' %}
+    {% set back_link = url_for('settings.settings_index') %}
     {% set back_text = 'Pengaturan' %}
     {% set page_title = 'Database Departemen' %}
     {% set page_desc = 'Kelola daftar departemen yang ada di perusahaan' %}
@@ -37,7 +37,7 @@
                         <td>
                             <div class="action-buttons">
                                 <button class="btn-sm btn-edit" onclick="editDepartment('{{ item.department_id }}', '{{ item.name }}')">Edit</button>
-                                <form action="/settings/departments/delete/{{ item.department_id }}" method="POST" onsubmit="return confirm('Hapus departemen ini?');">
+                                <form action="{{ request.script_root }}/settings/departments/delete/{{ item.department_id }}" method="POST" onsubmit="return confirm('Hapus departemen ini?');">
                                     <button type="submit" class="btn-sm btn-delete">Hapus</button>
                                 </form>
                             </div>
@@ -55,7 +55,7 @@
         <div class="modal-content">
             <span class="close-modal" onclick="closeModal('formModal')">&times;</span>
             <h3 id="modalTitle">Tambah Departemen</h3>
-            <form id="formItem" action="/settings/departments/save" method="POST">
+            <form id="formItem" action="{{ request.script_root }}/settings/departments/save" method="POST">
                 <input type="hidden" id="department_id" name="department_id">
                 
                 <div class="form-group">

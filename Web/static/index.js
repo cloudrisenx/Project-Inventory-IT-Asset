@@ -1,5 +1,5 @@
 /**
- * Logika interaktif untuk Dashboard Inventory IT Griya Persada
+ * Logika interaktif untuk dashboard Asset Inventory
  */
 
 document.addEventListener('DOMContentLoaded', () => {

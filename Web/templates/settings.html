@@ -27,7 +27,7 @@
         <!-- Grid Menu Settings -->
         <div class="menu-grid">
             
-            <a href="/settings/locations" class="menu-item animate-slide-up" style="animation-delay: 0.1s;">
+            <a href="{{ request.script_root }}/settings/locations" class="menu-item animate-slide-up" style="animation-delay: 0.1s;">
                 <div class="icon">📍</div>
                 <span class="label">Database Lokasi</span>
                 <span class="description">Kelola nama gedung & ruangan penempatan asset</span>
@@ -35,21 +35,21 @@
 
             <!-- Opsi Kategori sekarang merujuk ke halaman yang sudah digabung dengan Departemen -->
             {% if user.role == 'admin' %}
-            <a href="/settings/categories" class="menu-item animate-slide-up" style="animation-delay: 0.2s;">
+            <a href="{{ request.script_root }}/settings/categories" class="menu-item animate-slide-up" style="animation-delay: 0.2s;">
                 <div class="icon">🏷️</div>
                 <span class="label">Departemen & Kategori</span>
                 <span class="description">Kelola departemen pemilik dan kategori per departemen</span>
             </a>
             {% endif %}
 
-            <a href="/settings/suppliers" class="menu-item animate-slide-up" style="animation-delay: 0.3s;">
+            <a href="{{ request.script_root }}/settings/suppliers" class="menu-item animate-slide-up" style="animation-delay: 0.3s;">
                 <div class="icon">🏢</div>
                 <span class="label">Database Supplier</span>
                 <span class="description">Kelola data vendor, toko, dan kontak service</span>
             </a>
 
             {% if user.role == 'admin' %}
-            <a href="/settings/status" class="menu-item animate-slide-up" style="animation-delay: 0.4s;">
+            <a href="{{ request.script_root }}/settings/status" class="menu-item animate-slide-up" style="animation-delay: 0.4s;">
                 <div class="icon">❤️</div>
                 <span class="label">Status Asset</span>
                 <span class="description">Kelola opsi kondisi asset (Baik, Rusak, dsb)</span>
@@ -58,7 +58,7 @@
 
             <!-- OPSI KHUSUS TAMBAH PENGGUNA (Hanya tampil jika user adalah admin) -->
             {% if user.role == 'admin' %}
-            <a href="/tambah-user" class="menu-item animate-slide-up" style="animation-delay: 0.5s; border-color: var(--gp-orange);">
+            <a href="{{ request.script_root }}/tambah-user" class="menu-item animate-slide-up" style="animation-delay: 0.5s; border-color: var(--brand-orange);">
                 <div class="icon">👥</div>
                 <span class="label">Manajemen Pengguna</span>
                 <span class="description">Tambah dan atur hak akses akun (Admin / Guest)</span>

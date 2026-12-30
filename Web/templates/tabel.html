@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sistem Inventaris IT - Griya Persada</title>
+    <title>Sistem Inventaris IT - Asset Inventory</title>
     
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -60,7 +60,7 @@
             </div>
 
             <div class="table-responsive">
-                <table id="asset-table" class="gp-table">
+                <table id="asset-table" class="data-table">
                     <thead>
                         <tr>
                             <th>No</th>
@@ -114,7 +114,7 @@
                                     <div class="barcode-wrapper">
                                         <span class="barcode-text">{{ base_bc }}</span>
                                         {% if group_qty > 1 %}
-                                        <small class="sn-text" style="display: block; margin-top: 4px; color: var(--gp-orange); font-weight: bold;">(Multiple Items)</small>
+                                        <small class="sn-text" style="display: block; margin-top: 4px; color: var(--brand-orange); font-weight: bold;">(Multiple Items)</small>
                                         {% else %}
                                         <div class="qr-box" onclick="zoomQR('{{ first_item.barcode }}')">
                                             <div class="qr-render" data-code="{{ first_item.barcode }}"></div>

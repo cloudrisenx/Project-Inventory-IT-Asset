@@ -11,7 +11,7 @@
         :root {
             --bg-main: #0B1121;
             --card-bg: #1F2937;
-            --gp-green: #34D399;
+            --brand-green: #34D399;
             --text-main: #F9FAFB;
             --text-muted: #9CA3AF;
             --border: #374151;
@@ -40,14 +40,14 @@
         }
         
         .logo-img {
-            width: 160px;
+            width: 80px;
             height: auto;
             margin-bottom: 12px;
             filter: drop-shadow(0 8px 10px rgba(0, 0, 0, 0.8)) drop-shadow(0 0 20px rgba(52, 211, 153, 0.2));
         }
 
         .brand-header h2 { margin: 0; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.4rem; color: var(--text-main); }
-        .brand-header p { margin: 4px 0 0 0; font-size: 0.85rem; color: var(--gp-green); font-weight: 600; text-transform: uppercase; letter-spacing: 1px; }
+        .brand-header p { margin: 4px 0 0 0; font-size: 0.85rem; color: var(--brand-green); font-weight: 600; text-transform: uppercase; letter-spacing: 1px; }
 
         /* Card Info */
         .info-card {
@@ -63,7 +63,7 @@
         .product-meta { font-size: 0.9rem; color: var(--text-muted); margin: 0 0 20px 0;}
         .barcode-badge {
             font-family: 'JetBrains Mono', monospace;
-            background: rgba(52, 211, 153, 0.15); color: var(--gp-green);
+            background: rgba(52, 211, 153, 0.15); color: var(--brand-green);
             padding: 4px 10px; border-radius: 6px; font-size: 0.9rem;
             display: inline-block; margin-bottom: 20px; border: 1px solid rgba(52, 211, 153, 0.3);
         }
@@ -89,7 +89,7 @@
         }
         .calc-box span.lbl { font-size: 0.7rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; }
         .calc-box span.val { font-size: 0.95rem; font-weight: 600; color: var(--text-main); }
-        .calc-box span.val-highlight { color: var(--gp-green); }
+        .calc-box span.val-highlight { color: var(--brand-green); }
         .calc-box span.val-warn { color: #F97316; }
 
         /* Keterangan */
@@ -129,8 +129,8 @@
     <div class="mobile-container">
         
         <div class="brand-header">
-            <img src="{{ url_for('static', filename='logogpbandungan.png') }}" alt="Logo Griya Persada" class="logo-img" onerror="this.src='https://placehold.co/320x100?text=Griya+Persada'">
-            <h2>Griya Persada</h2>
+            <img src="{{ url_for('static', filename='logo.svg') }}" alt="Asset Inventory" class="logo-img">
+            <h2>Asset Inventory</h2>
             <p>Inventory System</p>
         </div>
 
@@ -210,7 +210,7 @@
         </div>
 
         <div class="footer">
-            Data valid pada sistem IT Griya Persada. <br> &copy; 2026
+            Data dari sistem Asset Inventory.
         </div>
     </div>
 

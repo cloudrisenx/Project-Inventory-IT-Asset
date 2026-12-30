@@ -1,17 +1,28 @@
-# IT Asset Inventory
+<img src="Web/static/logo.svg" alt="" width="72">
 
-A web app for registering, labelling and tracking IT equipment. It was built for Griya Persada Hotel & Resort. The interface is in Indonesian.
+# Asset Inventory
+
+A web app for registering, labelling and tracking IT equipment. The interface is in Indonesian.
 
 [![CI](https://github.com/cloudrisenx/Project-Inventory-IT-Asset/actions/workflows/ci.yml/badge.svg)](https://github.com/cloudrisenx/Project-Inventory-IT-Asset/actions/workflows/ci.yml)
 
 ![Asset table with product, category, barcode, depreciated value, quantity and status](docs/screenshots/table.png)
 
-*The screenshot uses the made-up data in [`db/demo.sql`](db/demo.sql).*
+<details>
+<summary>More screenshots: dashboard and scan page</summary>
+
+![Dashboard with the asset total, database status and shortcuts](docs/screenshots/home.png)
+
+![Page that opens when a QR label is scanned](docs/screenshots/scan.png)
+
+</details>
+
+*The screenshots use the made-up data in [`db/demo.sql`](db/demo.sql).*
 
 ## Features
 
 - **Asset records:** model, serial number, department, location, supplier, purchase date, cost and warranty.
-- **Generated barcodes:** built from the department, category, model, location and purchase month. Adding several units creates one record per unit.
+- **Generated barcodes:** built from the department, category, model, location and purchase month. Adding several units creates one record per unit. Each barcode ends with your organization code, `ORG` unless you type another.
 - **QR labels:** print one label or a selection from the browser. Scanning a label opens that asset's page.
 - **Depreciation:** current value by the straight-line method, down to zero at the end of the asset's life.
 - **Code changes carry over:** changing the code of a department, category or location updates the barcodes that use it.

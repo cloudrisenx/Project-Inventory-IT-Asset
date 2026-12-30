@@ -5,9 +5,9 @@
 {# --- BAGIAN 1: NAVBAR ATAS --- #}
 <nav class="top-navbar">
     <div class="nav-brand">
-        <span class="brand-logo">GP</span>
+        <img src="{{ url_for('static', filename='logo.svg') }}" alt="" width="36" height="36">
         <div class="brand-info">
-            <span class="brand-title">Inventory Asset</span>
+            <span class="brand-title">Asset Inventory</span>
             <span class="brand-subtitle">{{ page_subtitle or 'IT Department' }}</span>
         </div>
     </div>

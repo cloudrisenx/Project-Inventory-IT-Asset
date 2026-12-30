@@ -1,9 +1,9 @@
 /* --- WARNA BRAND & VARIABEL --- */
 :root {
-    --gp-green: #2A6546;
-    --gp-orange: #E77937;
-    --gp-black: #1A1917;
-    --gp-accent: #5E5E55;
+    --brand-green: #2A6546;
+    --brand-orange: #E77937;
+    --brand-black: #1A1917;
+    --brand-accent: #5E5E55;
     --bg-body: #F0F4F2;
     --white: #FFFFFF;
 }
@@ -13,7 +13,7 @@
 body { 
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
     background-color: var(--bg-body); 
-    color: var(--gp-black);
+    color: var(--brand-black);
     margin: 0;
 }
 
@@ -28,8 +28,8 @@ body {
 /* Tombol Aksi Utama */
 .btn-action {
     background: transparent;
-    border: 2px solid var(--gp-orange);
-    color: var(--gp-black);
+    border: 2px solid var(--brand-orange);
+    color: var(--brand-black);
     padding: 8px 16px;
     border-radius: 6px;
     font-weight: bold;
@@ -39,12 +39,12 @@ body {
     transition: all 0.2s ease;
 }
 .btn-action:hover {
-    background: var(--gp-orange);
+    background: var(--brand-orange);
     color: var(--white);
 }
 
 .btn-print-qr {
-    background: var(--gp-orange);
+    background: var(--brand-orange);
     color: white;
     width: 100%;
     padding: 12px;
@@ -60,19 +60,19 @@ body {
     overflow-x: auto;
 }
 
-.gp-table {
+.data-table {
     width: 100%;
     border-collapse: collapse;
     text-align: left;
     font-size: 13.5px;
 }
 
-.gp-table thead tr {
-    background-color: var(--gp-green);
+.data-table thead tr {
+    background-color: var(--brand-green);
     color: var(--white);
 }
 
-.gp-table th {
+.data-table th {
     padding: 16px;
     font-weight: 600;
     letter-spacing: 0.5px;
@@ -81,13 +81,13 @@ body {
     white-space: nowrap;
 }
 
-.gp-table td {
+.data-table td {
     padding: 14px 16px;
     border-bottom: 1px solid #E2E8F0;
     vertical-align: middle;
 }
 
-.gp-table tbody tr:hover { background-color: #F8FAF9; }
+.data-table tbody tr:hover { background-color: #F8FAF9; }
 
 /* --- BADGE, BARCODE & LINK --- */
 .status-badge {
@@ -101,14 +101,14 @@ body {
 }
 
 .link-vendor {
-    color: var(--gp-green); 
+    color: var(--brand-green); 
     font-weight: bold; 
     text-decoration: underline; 
     cursor: pointer;
 }
 
 .btn-detail {
-    background: var(--gp-green);
+    background: var(--brand-green);
     color: var(--white);
     border: none;
     padding: 6px 12px;
@@ -169,7 +169,7 @@ body {
 }
 
 .modal-header {
-    background: var(--gp-green);
+    background: var(--brand-green);
     color: var(--white);
     padding: 16px 24px;
     display: flex;
@@ -188,8 +188,8 @@ body {
 }
 
 .data-group { display: flex; flex-direction: column; }
-.data-label { font-size: 11px; font-weight: bold; color: var(--gp-accent); text-transform: uppercase; margin-bottom: 2px; }
-.data-value { font-size: 14px; font-weight: 600; color: var(--gp-black); }
+.data-label { font-size: 11px; font-weight: bold; color: var(--brand-accent); text-transform: uppercase; margin-bottom: 2px; }
+.data-value { font-size: 14px; font-weight: 600; color: var(--brand-black); }
 
 /* --- MODAL VENDOR (PROFESIONAL) --- */
 .vendor-modal-container {
@@ -204,7 +204,7 @@ body {
 }
 
 .vendor-header {
-    background-color: var(--gp-black);
+    background-color: var(--brand-black);
     color: #fff;
     padding: 16px 20px;
     display: flex;
@@ -284,8 +284,8 @@ body {
     text-align: center;
 }
 
-#large-qr-text { margin: 0; color: var(--gp-black); font-family: monospace; letter-spacing: 2px; }
-#large-qr-product { margin: 5px 0 0 0; color: var(--gp-accent); }
+#large-qr-text { margin: 0; color: var(--brand-black); font-family: monospace; letter-spacing: 2px; }
+#large-qr-product { margin: 5px 0 0 0; color: var(--brand-accent); }
 
 /* --- MODE CETAK (PRINT) --- */
 @media print {
@@ -335,7 +335,7 @@ body {
     transition: background-color 0.3s ease, border-color 0.3s ease;
 }
 .nav-brand { display: flex; align-items: center; gap: 12px; }
-.brand-logo { background: var(--primary, var(--gp-green, #10b981)); color: #ffffff; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; padding: 6px 12px; border-radius: 8px; font-size: 16px; transition: color 0.3s ease; }
+.brand-logo { background: var(--primary, var(--brand-green, #10b981)); color: #ffffff; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; padding: 6px 12px; border-radius: 8px; font-size: 16px; transition: color 0.3s ease; }
 [data-theme="dark"] .brand-logo { color: #111827; }
 
 .brand-info { display: flex; flex-direction: column; }
@@ -349,7 +349,7 @@ body {
     display: inline-flex; align-items: center; gap: 8px; padding: 8px 18px;        
     background-color: var(--surface-hover, var(--bg-hover, #f3f4f6)); border: 1px solid var(--border, var(--border-color, #e5e5ea)); border-radius: 50px; transition: all 0.3s ease;     
 }
-.btn-back:hover { background-color: var(--primary, var(--gp-green, #10b981)); border-color: var(--primary, var(--gp-green, #10b981)); color: #FFFFFF; }
+.btn-back:hover { background-color: var(--primary, var(--brand-green, #10b981)); border-color: var(--primary, var(--brand-green, #10b981)); color: #FFFFFF; }
 [data-theme="dark"] .btn-back:hover { color: #111827; }
 
 .btn-back svg { width: 16px; height: 16px; color: var(--text-muted, #86868b); transition: transform 0.2s ease, color 0.2s ease; }
